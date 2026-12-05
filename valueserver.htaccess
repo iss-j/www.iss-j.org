@@ -1,0 +1,7 @@
+# .htaccess for the document root of iss-j.org on valueserver (157.7.184.15),
+# used when iss-j.org and www.iss-j.org point to valueserver instead of GitHub Pages.
+# Sends every URL (http and https, iss-j.org and www) to the top page of
+# https://iss-j.github.io/ with a permanent redirect, as 404.html of this repository does
+# (the old Google Sites pages have no counterpart on the new site). QSD drops the query.
+RewriteEngine On
+RewriteRule ^ https://iss-j.github.io/ [R=301,L,QSD]
