@@ -3,5 +3,7 @@
 # Sends every URL (http and https, iss-j.org and www) to the top page of
 # https://iss-j.github.io/ with a permanent redirect, as 404.html of this repository does
 # (the old Google Sites pages have no counterpart on the new site). QSD drops the query.
+# /.well-known/ is left alone so that the free SSL certificate can be issued and renewed.
 RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^ https://iss-j.github.io/ [R=301,L,QSD]
